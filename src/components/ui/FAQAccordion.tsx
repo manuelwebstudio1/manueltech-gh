@@ -24,7 +24,7 @@ export function FAQAccordion({ items }: { items: FaqItem[] }) {
                 type="button"
                 aria-expanded={expanded}
                 aria-controls={panelId}
-                className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-[15px] font-semibold text-ink md:px-6"
+                className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-lg font-semibold text-ink md:px-6"
                 onClick={() => setOpen(expanded ? null : index)}
               >
                 {item.question}
@@ -42,7 +42,7 @@ export function FAQAccordion({ items }: { items: FaqItem[] }) {
               role="region"
               aria-labelledby={buttonId}
               hidden={!expanded}
-              className="px-5 pb-5 text-sm leading-7 text-muted md:px-6"
+              className="px-5 pb-5 text-base leading-8 text-muted md:px-6"
             >
               {item.answer}
             </div>

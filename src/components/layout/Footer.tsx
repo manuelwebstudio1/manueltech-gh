@@ -12,7 +12,7 @@ export function Footer() {
       <div className="container-page grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Logo inverted />
-          <p className="mt-5 max-w-sm text-sm leading-7 text-white/65">
+          <p className="mt-5 max-w-sm text-base leading-8 text-white/70">
             {siteConfig.description}
           </p>
           <p className="mt-6 font-heading text-sm font-semibold text-white/90">
@@ -24,8 +24,8 @@ export function Footer() {
           <FooterColumn title="Services" items={footerServices} />
           <FooterColumn title="Company" items={footerCompany} />
           <div>
-            <p className="text-sm font-semibold tracking-wide text-white/90">Contact</p>
-            <ul className="mt-4 space-y-3 text-sm text-white/65">
+            <p className="text-base font-semibold tracking-wide text-white/90">Contact</p>
+            <ul className="mt-4 space-y-3 text-base text-white/70">
               <li>
                 <a
                   href={getTelUrl() ?? `tel:${contactConfig.phone}`}
@@ -76,11 +76,11 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <p className="text-sm font-semibold tracking-wide text-white/90">{title}</p>
+      <p className="text-base font-semibold tracking-wide text-white/90">{title}</p>
       <ul className="mt-4 space-y-3">
         {items.map((item) => (
           <li key={item.href}>
-            <Link href={item.href} className="text-sm text-white/65 hover:text-white">
+            <Link href={item.href} className="text-base text-white/70 hover:text-white">
               {item.label}
             </Link>
           </li>

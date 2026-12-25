@@ -17,8 +17,8 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  md: "min-h-11 px-5 text-sm",
-  lg: "min-h-12 px-6 text-[15px]",
+  md: "min-h-11 px-5 text-base",
+  lg: "min-h-12 px-6 text-base",
 };
 
 interface SharedProps {

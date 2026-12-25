@@ -38,7 +38,7 @@ export function WhyManuelTech() {
           </span>
         </h2>
 
-        <div className="mt-8 max-w-3xl space-y-5 text-base leading-8 text-white/72 md:text-[17px]">
+        <div className="mt-8 max-w-3xl space-y-5 text-lg leading-8 text-white/72">
           <p>
             Too many businesses in Ghana settle for outdated websites that load slowly,
             look like everyone else&apos;s, and fail to attract customers. A website
@@ -62,8 +62,8 @@ export function WhyManuelTech() {
               className="rounded-2xl border border-white/8 bg-white/4 p-5"
             >
               <item.icon className="h-5 w-5 text-blue-bright" aria-hidden />
-              <h3 className="mt-4 text-base font-semibold text-white">{item.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-white/60">{item.copy}</p>
+              <h3 className="mt-4 text-lg font-semibold text-white">{item.title}</h3>
+              <p className="mt-2 text-base leading-7 text-white/70">{item.copy}</p>
             </article>
           ))}
         </div>

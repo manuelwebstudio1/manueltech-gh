@@ -48,7 +48,7 @@ export function IndustryStrip() {
   }, []);
 
   return (
-    <section className="sticky top-16 z-40 overflow-hidden border-b border-line bg-white md:top-[72px]">
+    <section className="overflow-hidden border-b border-line bg-white">
       <p className="pt-3 text-center text-[11px] font-semibold tracking-[0.18em] text-muted uppercase">
         Built for businesses across industries
       </p>

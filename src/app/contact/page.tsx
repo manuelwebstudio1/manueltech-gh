@@ -34,12 +34,12 @@ export default function ContactPage() {
         <Container className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <h2 className="text-2xl font-bold text-ink">How to reach ManuelTech GH</h2>
-            <p className="mt-4 text-sm leading-7 text-muted">
+            <p className="mt-4 text-lg leading-8 text-muted">
               Share enough context for a useful reply: the business, the digital
               problem, and any timing constraints. We do not publish a guaranteed
               response time until one has been confirmed as an operating standard.
             </p>
-            <dl className="mt-8 space-y-5 text-sm">
+            <dl className="mt-8 space-y-5 text-base">
               {contactConfig.email ? (
                 <div>
                   <dt className="font-semibold text-ink">Email</dt>

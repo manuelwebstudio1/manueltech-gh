@@ -23,8 +23,8 @@ export function ProcessPreview() {
               className="rounded-2xl border border-line bg-surface p-5"
             >
               <p className="font-heading text-sm font-bold text-blue">{stage.number}</p>
-              <h3 className="mt-2 text-lg font-semibold text-ink">{stage.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-muted">{stage.summary}</p>
+              <h3 className="mt-2 text-xl font-semibold text-ink">{stage.title}</h3>
+              <p className="mt-2 text-base leading-7 text-muted">{stage.summary}</p>
             </li>
           ))}
         </ol>

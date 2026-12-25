@@ -27,6 +27,7 @@
 }
 
 html {
+  font-size: 17px;
   scroll-behavior: smooth;
 }
 
@@ -164,8 +165,8 @@ h4,
 }
 
 .section-title {
-  font-size: clamp(1.85rem, 1.2rem + 2vw, 3rem);
-  line-height: 1.12;
+  font-size: clamp(2rem, 1.3rem + 2.1vw, 3.15rem);
+  line-height: 1.14;
   font-weight: 700;
 }
 

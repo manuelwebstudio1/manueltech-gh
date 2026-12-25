@@ -14,20 +14,29 @@ export function Logo({
   return (
     <Link
       href="/"
-      className={cn("inline-flex items-center", className)}
-      aria-label="ManuelTech GH home"
+      className={cn("inline-flex items-center gap-2.5", className)}
+      aria-label="ManuelTech home"
     >
       <Image
-        src={inverted ? "/brand/logo-on-dark.png" : "/brand/logo.png"}
-        alt="ManuelTech GH"
-        width={320}
-        height={160}
+        src="/brand/logo-mark.png"
+        alt=""
+        width={715}
+        height={215}
         className={cn(
-          "h-12 w-auto max-w-[180px] bg-transparent object-contain object-center sm:max-w-[210px] md:h-[54px]",
-          compact && "h-10 max-w-[150px] md:h-11",
+          "h-9 w-auto object-contain object-left sm:h-10 md:h-11",
+          compact && "h-8 sm:h-9 md:h-9",
         )}
-        priority
+        preload
       />
+      <span
+        className={cn(
+          "font-heading text-[1.35rem] font-extrabold tracking-tight sm:text-2xl",
+          inverted ? "text-white" : "text-navy",
+          compact && "text-xl sm:text-[1.35rem]",
+        )}
+      >
+        ManuelTech
+      </span>
     </Link>
   );
 }

@@ -31,7 +31,7 @@ export function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/8 bg-[#07111F]">
-      <div className="container-page flex h-16 items-center justify-between gap-4 md:h-[72px]">
+      <div className="flex h-16 w-full items-center justify-between gap-4 px-3 md:h-[72px] md:px-4">
         <Logo inverted />
 
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
@@ -42,7 +42,7 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "rounded-full px-3 py-2 text-sm font-medium transition-colors",
+                  "rounded-full px-3 py-2 text-base font-medium transition-colors",
                   active ? "text-white" : "text-white/70 hover:text-white",
                 )}
                 aria-current={active ? "page" : undefined}

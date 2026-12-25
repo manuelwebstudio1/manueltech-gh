@@ -26,7 +26,7 @@ export function Hero() {
           </motion.p>
 
           <motion.p
-            className="mt-5 text-sm font-medium tracking-wide text-white/75"
+            className="mt-5 text-base font-medium tracking-wide text-white/80"
             initial={reduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.45, delay: 0.06 }}
@@ -45,7 +45,7 @@ export function Hero() {
           </motion.h1>
 
           <motion.p
-            className="mt-7 max-w-2xl text-base leading-8 text-white [text-shadow:0_2px_18px_rgb(7_17_31_/_0.75)] md:text-lg md:leading-8"
+            className="mt-7 max-w-2xl text-lg leading-8 text-white [text-shadow:0_2px_18px_rgb(7_17_31_/_0.75)] md:text-xl md:leading-9"
             initial={reduce ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.16 }}

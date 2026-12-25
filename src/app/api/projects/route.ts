@@ -47,7 +47,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         message:
-          "Inquiry delivery is not configured yet. Set RESEND_API_KEY and CONTACT_TO_EMAIL before launch.",
+          "Inquiry delivery is temporarily unavailable. Please try again later or use another published contact method.",
       },
       { status: 503 },
     );

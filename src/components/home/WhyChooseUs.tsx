@@ -53,49 +53,53 @@ export function WhyChooseUs() {
           <p className="text-xs font-semibold tracking-[0.2em] text-blue uppercase">
             Why Choose ManuelTech GH
           </p>
-          <h2 className="section-title mt-4 max-w-4xl text-navy">
+          <h2 className="section-title mt-4 w-full text-navy">
             Technology Built Around Your Business.
           </h2>
-          <p className="mt-5 max-w-3xl text-base leading-8 text-muted md:text-[17px]">
+          <p className="mt-5 w-full text-lg leading-8 text-muted">
             We combine creative thinking, modern technology, and business-focused
             strategy to build websites and digital solutions that help businesses
             establish credibility, reach more customers, and grow online.
           </p>
         </Reveal>
+      </Container>
 
-        <Reveal delay={0.08}>
-          <div className="relative mt-10 min-h-[28rem] overflow-hidden rounded-[28px] shadow-[0_24px_60px_rgb(16_24_40_/_0.14)] md:min-h-[32rem]">
-            <img
-              src="/hero/strategy-session.png"
-              alt="ManuelTech GH team collaborating in a modern office during a strategy session."
-              className="absolute inset-0 h-full w-full object-cover object-center"
-            />
-            <div className="why-choose-image-overlay absolute inset-0" />
+      <Reveal delay={0.08}>
+        <div className="relative mt-10 min-h-[32rem] w-full overflow-hidden md:min-h-[38rem]">
+          <img
+            src="/hero/strategy-session.png"
+            alt="ManuelTech GH team collaborating in a modern office during a strategy session."
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+          <div className="why-choose-image-overlay absolute inset-0" />
 
-            <div className="relative z-10 flex min-h-[28rem] flex-col justify-between p-6 sm:p-8 md:min-h-[32rem] md:p-10">
+          <div className="relative z-10 flex min-h-[32rem] flex-col justify-between md:min-h-[38rem]">
+            <div className="container-page pt-6 sm:pt-8 md:pt-10">
               <p className="w-fit rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.18em] text-white uppercase">
                 Built for Business Growth
               </p>
+            </div>
 
-              <div>
-                <ul className="grid gap-4 sm:grid-cols-3 sm:gap-6">
-                  {imageHighlights.map((item) => (
-                    <li key={item.title}>
-                      <p className="text-sm font-semibold text-white">{item.title}</p>
-                      <p className="mt-1 text-sm leading-6 text-white/72">{item.copy}</p>
-                    </li>
-                  ))}
-                </ul>
+            <div className="container-page pb-6 sm:pb-8 md:pb-10">
+              <ul className="grid gap-4 sm:grid-cols-3 sm:gap-6">
+                {imageHighlights.map((item) => (
+                  <li key={item.title}>
+                    <p className="text-base font-semibold text-white">{item.title}</p>
+                    <p className="mt-1 text-base leading-7 text-white/72">{item.copy}</p>
+                  </li>
+                ))}
+              </ul>
 
-                <ButtonLink href="/start-project" variant="white" size="lg" className="mt-7">
-                  Start Your Project
-                  <ArrowRight className="h-4 w-4" aria-hidden />
-                </ButtonLink>
-              </div>
+              <ButtonLink href="/start-project" variant="white" size="lg" className="mt-7">
+                Start Your Project
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </ButtonLink>
             </div>
           </div>
-        </Reveal>
+        </div>
+      </Reveal>
 
+      <Container>
         <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {reasons.map((reason, index) => (
             <Reveal key={reason.number} delay={0.1 + index * 0.05}>
@@ -109,8 +113,8 @@ export function WhyChooseUs() {
                 <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-blue/8 text-blue">
                   <reason.icon className="h-5 w-5" aria-hidden />
                 </div>
-                <h3 className="mt-5 pr-12 text-lg font-bold text-navy">{reason.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-muted">{reason.copy}</p>
+                <h3 className="mt-5 pr-12 text-xl font-bold text-navy">{reason.title}</h3>
+                <p className="mt-3 text-base leading-8 text-muted">{reason.copy}</p>
               </article>
             </Reveal>
           ))}

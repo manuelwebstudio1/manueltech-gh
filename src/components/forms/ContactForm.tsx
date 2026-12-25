@@ -33,11 +33,20 @@ export function ContactForm() {
     setServerMessage(null);
     setSuccess(false);
 
-    const response = await fetch("/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(values),
-    });
+    let response: Response;
+
+    try {
+      response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+    } catch {
+      setServerMessage(
+        "We could not send this message. Please try again or use another contact method if one is published.",
+      );
+      return;
+    }
 
     const payload = (await response.json().catch(() => null)) as
       | { message?: string }

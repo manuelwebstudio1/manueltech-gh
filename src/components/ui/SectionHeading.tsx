@@ -39,7 +39,7 @@ export function SectionHeading({
         {description ? (
           <p
             className={cn(
-              "mt-4 max-w-2xl text-base leading-7 md:text-[17px]",
+              "mt-4 max-w-3xl text-lg leading-8",
               light ? "text-white/70" : "text-muted",
               align === "center" && "mx-auto",
             )}

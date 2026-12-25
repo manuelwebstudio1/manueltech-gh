@@ -34,8 +34,8 @@ export function ValueProposition() {
             <Reveal key={card.title} delay={index * 0.06}>
               <article className="card-hover h-full rounded-2xl border border-line bg-white p-6">
                 <card.icon className="h-6 w-6 text-blue" aria-hidden />
-                <h3 className="mt-5 text-lg font-semibold text-ink">{card.title}</h3>
-                <p className="mt-2 text-sm leading-7 text-muted">{card.copy}</p>
+                <h3 className="mt-5 text-xl font-semibold text-ink">{card.title}</h3>
+                <p className="mt-3 text-base leading-8 text-muted">{card.copy}</p>
               </article>
             </Reveal>
           ))}
