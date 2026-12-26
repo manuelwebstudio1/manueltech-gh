@@ -36,6 +36,16 @@ export const metadata: Metadata = {
     title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
   },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", type: "image/x-icon" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/favicon-192x192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
   robots: {
     index: Boolean(siteConfig.url),
     follow: Boolean(siteConfig.url),
@@ -49,7 +59,7 @@ function organizationJsonLd() {
     name: siteConfig.name,
     description: siteConfig.description,
     url: siteConfig.url || undefined,
-    logo: `${getSiteUrl()}/brand/app-icon.png`,
+    logo: `${getSiteUrl()}/favicon-192x192.png`,
     email: contactConfig.email || undefined,
     telephone: contactConfig.phone || undefined,
   };

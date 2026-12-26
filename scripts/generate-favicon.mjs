@@ -158,6 +158,7 @@ function pngToIco(images) {
 
 const icon32 = fitOnSquare(cropped, 32, 0.1);
 const icon48 = fitOnSquare(cropped, 48, 0.1);
+const icon96 = fitOnSquare(cropped, 96, 0.1);
 const icon180 = fitOnSquare(cropped, 180, 0.12);
 const icon192 = fitOnSquare(cropped, 192, 0.12);
 
@@ -165,5 +166,11 @@ writeFileSync("src/app/icon.png", pngBuffer(icon192));
 writeFileSync("src/app/apple-icon.png", pngBuffer(icon180));
 writeFileSync("src/app/favicon.ico", pngToIco([icon32, icon48]));
 writeFileSync("public/brand/app-icon.png", pngBuffer(icon192));
+writeFileSync("public/favicon-48x48.png", pngBuffer(icon48));
+writeFileSync("public/favicon-96x96.png", pngBuffer(icon96));
+writeFileSync("public/favicon-192x192.png", pngBuffer(icon192));
+writeFileSync("public/apple-touch-icon.png", pngBuffer(icon180));
 
-console.log("wrote icon.png, apple-icon.png, favicon.ico, public/brand/app-icon.png");
+console.log(
+  "wrote icon.png, apple-icon.png, favicon.ico, public favicon PNGs, apple-touch-icon.png",
+);
