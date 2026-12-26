@@ -20,7 +20,7 @@ export default async function AboutPage() {
         eyebrow="About ManuelTech GH"
         title="Building Better Digital Experiences for Business."
         description="ManuelTech GH is a technology and web development company. We help organisations establish a stronger online presence through professional websites, custom digital solutions, and business-focused website strategy."
-        backgroundImage="/hero/late-night-coding.png"
+        backgroundImage="/hero/digital-operations.jpg"
         crumbs={[
           { label: "Home", href: "/" },
           { label: "About" },

@@ -9,7 +9,7 @@ export function QuickCall() {
   return (
     <section className="quick-call relative min-h-[88vh] overflow-hidden bg-[#07111F] md:min-h-[92vh]">
       <img
-        src="/hero/strategy-session.png"
+        src="/hero/collaboration-workshop.jpg"
         alt="A strategy session in a modern office, representing a conversation about your next project."
         className="absolute inset-0 h-full w-full object-cover object-center"
       />

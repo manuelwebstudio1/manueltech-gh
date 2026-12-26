@@ -11,7 +11,7 @@ export async function ServicesLanding() {
     <div className="services-page bg-[#05080f] text-white">
       <section className="relative min-h-[92vh] overflow-hidden">
         <img
-          src="/hero/tech-workspace.png"
+          src="/hero/client-studio.jpg"
           alt=""
           className="services-hero-image absolute inset-0 h-full w-full object-cover object-center"
         />
@@ -90,7 +90,7 @@ export async function ServicesLanding() {
 
       <section className="relative overflow-hidden py-24 md:py-32">
         <img
-          src="/hero/late-night-coding.png"
+          src="/hero/digital-operations.jpg"
           alt=""
           className="absolute inset-0 h-full w-full object-cover object-center opacity-35"
         />

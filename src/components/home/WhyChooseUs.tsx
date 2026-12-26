@@ -67,7 +67,7 @@ export function WhyChooseUs() {
       <Reveal delay={0.08}>
         <div className="relative mt-10 min-h-[32rem] w-full overflow-hidden md:min-h-[38rem]">
           <img
-            src="/hero/strategy-session.png"
+            src="/hero/collaboration-workshop.jpg"
             alt="ManuelTech GH team collaborating in a modern office during a strategy session."
             className="absolute inset-0 h-full w-full object-cover object-center"
           />

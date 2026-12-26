@@ -18,7 +18,7 @@ export default function StartProjectPage() {
         eyebrow="Project inquiry"
         title="Let's Build Something That Moves Your Business Forward."
         description="Tell us about your business, your goals, and the digital solution you're considering. We'll use this information to understand your requirements and determine an appropriate next step."
-        backgroundImage="/hero/tech-workspace.png"
+        backgroundImage="/hero/client-studio.jpg"
         crumbs={[
           { label: "Home", href: "/" },
           { label: "Start a Project" },

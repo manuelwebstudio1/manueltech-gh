@@ -23,7 +23,7 @@ export default function ContactPage() {
         eyebrow="Contact"
         title="Tell us what you need help with."
         description="Use the form for project questions, redesigns, or a short introduction. If published contact channels are configured, they will appear here as well."
-        backgroundImage="/hero/strategy-session.png"
+        backgroundImage="/hero/collaboration-workshop.jpg"
         crumbs={[
           { label: "Home", href: "/" },
           { label: "Contact" },

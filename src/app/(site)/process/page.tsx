@@ -20,7 +20,7 @@ export default async function ProcessPage() {
         eyebrow="Delivery process"
         title="From business idea to a digital experience you can use."
         description="The stages below explain how requirements, scope, revisions, testing, launch, and support are handled. Exact milestones depend on the project agreement."
-        backgroundImage="/hero/strategy-session.png"
+        backgroundImage="/hero/collaboration-workshop.jpg"
         crumbs={[
           { label: "Home", href: "/" },
           { label: "Our Process" },

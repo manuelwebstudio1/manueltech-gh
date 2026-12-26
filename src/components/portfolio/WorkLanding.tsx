@@ -10,7 +10,7 @@ export async function WorkLanding() {
     <div className="work-page bg-[#05080f] text-white">
       <section className="work-hero relative overflow-hidden">
         <img
-          src="/hero/tech-workspace.png"
+          src="/hero/client-studio.jpg"
           alt=""
           className="work-hero-image absolute inset-0 h-full w-full object-cover object-center"
         />
