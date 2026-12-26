@@ -135,7 +135,8 @@ export function isSuspiciousTiming(startedAt?: number) {
     return false;
   }
 
-  return Date.now() - startedAt < 1500;
+  const elapsed = Date.now() - startedAt;
+  return elapsed >= 0 && elapsed < 400;
 }
 
 export function isAllowedOrigin(request: Request) {

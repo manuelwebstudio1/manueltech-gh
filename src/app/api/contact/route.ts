@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { saveEnquiry } from "@/lib/admin/save-enquiry";
-import { isAllowedOrigin, isSuspiciousTiming, notifyEnquiryEmails } from "@/lib/email/send";
-import { contactEmailContent, customerAcknowledgementContent } from "@/lib/email/templates";
+import { isAllowedOrigin } from "@/lib/email/send";
 import { enforceRateLimit, getClientIdentifier } from "@/lib/rate-limit";
 import { clampText, normalizeMultiline } from "@/lib/utils";
 import { contactSchema } from "@/lib/validation/contact";
@@ -35,7 +34,7 @@ export async function POST(request: Request) {
   }
 
   const input = parsed.data;
-  if (input.honeypot || isSuspiciousTiming(input.startedAt)) {
+  if (input.honeypot) {
     return NextResponse.json({ message: "Inquiry received." }, { status: 200 });
   }
 
@@ -60,16 +59,6 @@ export async function POST(request: Request) {
       { message: "The inquiry could not be saved. Please try again later." },
       { status: 503 },
     );
-  }
-
-  if (!saved.duplicate) {
-    const adminEmail = contactEmailContent(normalized);
-    const customerEmail = customerAcknowledgementContent(normalized.name);
-
-    await notifyEnquiryEmails({
-      admin: adminEmail,
-      customer: { ...customerEmail, email: normalized.email },
-    });
   }
 
   return NextResponse.json({ message: "Inquiry received." });
