@@ -2,9 +2,10 @@ import { ArrowUpRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { liveProjects } from "@/data/live-projects";
+import { getLiveProjects } from "@/lib/content";
 
-export function WorkLanding() {
+export async function WorkLanding() {
+  const liveProjects = await getLiveProjects();
   return (
     <div className="work-page bg-[#05080f] text-white">
       <section className="work-hero relative overflow-hidden">

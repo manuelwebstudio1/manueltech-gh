@@ -2,9 +2,9 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { homeFaqs } from "@/data/faq";
+import type { FaqItem } from "@/types";
 
-export function HomeFAQ() {
+export function HomeFAQ({ faqs }: { faqs: FaqItem[] }) {
   return (
     <section className="bg-surface py-20 md:py-24">
       <Container className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
@@ -17,7 +17,7 @@ export function HomeFAQ() {
             </Link>
           }
         />
-        <FAQAccordion items={homeFaqs} />
+        <FAQAccordion items={faqs} />
       </Container>
     </section>
   );

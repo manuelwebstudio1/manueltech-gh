@@ -5,11 +5,11 @@ import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { ProjectCard } from "@/components/portfolio/ProjectCard";
 import { GrowthProcess } from "@/components/strategy/GrowthProcess";
-import { getRelatedProjects } from "@/data/projects";
+import { getRelatedProjects } from "@/lib/content";
 import type { ServiceDetail } from "@/types";
 
-export function ServiceDetailPage({ service }: { service: ServiceDetail }) {
-  const related = getRelatedProjects(service.relatedProjectSlugs);
+export async function ServiceDetailPage({ service }: { service: ServiceDetail }) {
+  const related = await getRelatedProjects(service.relatedProjectSlugs);
 
   return (
     <>

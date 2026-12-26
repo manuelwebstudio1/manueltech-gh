@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { processStages } from "@/data/process";
+import type { ProcessStage } from "@/types";
 
-export function ProcessPreview() {
+export function ProcessPreview({ stages }: { stages: ProcessStage[] }) {
   return (
     <section className="bg-white py-20 md:py-24">
       <Container>
@@ -17,7 +17,7 @@ export function ProcessPreview() {
           }
         />
         <ol className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {processStages.map((stage) => (
+          {stages.map((stage) => (
             <li
               key={stage.number}
               className="rounded-2xl border border-line bg-surface p-5"

@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import { projectEmailContent } from "@/lib/email/templates";
+import { saveEnquiry } from "@/lib/admin/save-enquiry";
+import { isAllowedOrigin, isSuspiciousTiming, notifyEnquiryEmails } from "@/lib/email/send";
 import {
-  isAllowedOrigin,
-  isEmailConfigured,
-  isSuspiciousTiming,
-  sendInquiryEmail,
-} from "@/lib/email/send";
+  customerAcknowledgementContent,
+  projectDescriptionFromBrief,
+  projectEmailContent,
+} from "@/lib/email/templates";
 import { enforceRateLimit, getClientIdentifier } from "@/lib/rate-limit";
 import { clampText, normalizeMultiline } from "@/lib/utils";
 import { projectInquirySchema } from "@/lib/validation/project";
@@ -43,16 +43,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: "Inquiry received." }, { status: 200 });
   }
 
-  if (!isEmailConfigured()) {
-    return NextResponse.json(
-      {
-        message:
-          "Inquiry delivery is temporarily unavailable. Please try again later or use another published contact method.",
-      },
-      { status: 503 },
-    );
-  }
-
   const normalized = {
     ...input,
     name: clampText(normalizeMultiline(input.name), 120),
@@ -60,18 +50,33 @@ export async function POST(request: Request) {
     desiredSolution: clampText(normalizeMultiline(input.desiredSolution), 3000),
   };
 
-  const email = projectEmailContent(normalized);
-  const result = await sendInquiryEmail({
-    ...email,
-    replyTo: normalized.email,
+  const saved = await saveEnquiry({
+    full_name: normalized.name,
+    email: normalized.email,
+    phone: normalized.phone,
+    business_name: normalized.businessName,
+    service_required: normalized.projectType,
+    project_budget: normalized.budget,
+    project_description: projectDescriptionFromBrief(normalized),
+    source: "project",
   });
 
-  if (!result.ok) {
+  if (!saved.ok) {
     return NextResponse.json(
-      { message: "The inquiry could not be delivered. Please try again later." },
-      { status: 502 },
+      { message: "The inquiry could not be saved. Please try again later." },
+      { status: 503 },
     );
   }
 
-  return NextResponse.json({ message: "Inquiry delivered." });
+  if (!saved.duplicate) {
+    const adminEmail = projectEmailContent(normalized);
+    const customerEmail = customerAcknowledgementContent(normalized.name);
+
+    await notifyEnquiryEmails({
+      admin: adminEmail,
+      customer: { ...customerEmail, email: normalized.email },
+    });
+  }
+
+  return NextResponse.json({ message: "Inquiry received." });
 }

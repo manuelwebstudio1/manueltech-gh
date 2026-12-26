@@ -2,20 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-const industries = [
-  "Real Estate",
-  "Construction",
-  "Retail & E-commerce",
-  "Education",
-  "Hospitality",
-  "Healthcare",
-  "Logistics",
-  "Professional Services",
-];
-
-const loop = [...industries, ...industries];
-
-export function IndustryStrip() {
+export function IndustryStrip({ industries }: { industries: string[] }) {
+  const loop = [...industries, ...industries];
   const trackRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {

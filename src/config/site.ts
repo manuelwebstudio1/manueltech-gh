@@ -9,10 +9,9 @@ export const siteConfig = {
   locale: "en_GH",
   language: "en",
   /**
-   * Production origin. Leave empty until the live domain is confirmed.
-   * Used for canonical URLs, Open Graph tags, and the sitemap.
+   * Production origin used for canonical URLs, Open Graph tags, and the sitemap.
    */
-  url: process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "",
+  url: process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://manueltechgh.com",
   keywords: [
     "web development in Ghana",
     "website design for businesses",

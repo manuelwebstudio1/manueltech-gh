@@ -98,3 +98,37 @@ export interface ContactConfig {
 }
 
 export type FormStatus = "idle" | "submitting" | "success" | "error";
+
+export interface HeroSlide {
+  src: string;
+  alt: string;
+  label: string;
+}
+
+export interface LiveProject {
+  name: string;
+  href: string;
+  image: string;
+  labels: string[];
+  description: string;
+}
+
+export interface FeaturedService {
+  number: string;
+  title: string;
+  description: string;
+  href: string | null;
+}
+
+export interface TeamMember {
+  name: string;
+  role: string;
+  image: string;
+  alt: string;
+  objectPosition: string;
+}
+
+export interface AboutValue {
+  title: string;
+  copy: string;
+}

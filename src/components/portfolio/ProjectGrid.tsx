@@ -2,15 +2,16 @@
 
 import { useMemo, useState } from "react";
 import { ProjectCard } from "@/components/portfolio/ProjectCard";
-import { projectFilters } from "@/data/projects";
 import type { Project, ProjectFilter } from "@/types";
 import { cn } from "@/lib/utils";
 
 export function ProjectGrid({
   projects,
+  filters = ["All"],
   enableFilters = false,
 }: {
   projects: Project[];
+  filters?: ProjectFilter[];
   enableFilters?: boolean;
 }) {
   const [filter, setFilter] = useState<ProjectFilter>("All");
@@ -31,7 +32,7 @@ export function ProjectGrid({
           role="tablist"
           aria-label="Filter projects by industry"
         >
-          {projectFilters.map((item) => {
+          {filters.map((item) => {
             const selected = item === filter;
             return (
               <button

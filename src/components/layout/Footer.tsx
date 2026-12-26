@@ -52,7 +52,7 @@ export function Footer() {
       <div className="border-t border-white/8">
         <div className="container-page flex flex-col gap-3 py-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+            © 2026 {siteConfig.name}. All rights reserved.
           </p>
           <div className="flex gap-4">
             {footerLegal.map((item) => (

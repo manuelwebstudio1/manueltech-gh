@@ -1,30 +1,8 @@
 import { Container } from "@/components/ui/Container";
+import { getTeamMembers } from "@/lib/content";
 
-const team = [
-  {
-    name: "Emmanuel Kwesi Matthew",
-    role: "Founder & CEO | Full-Stack Developer",
-    image: "/about/emmanuel-kwesi-matthew.png",
-    alt: "Emmanuel Kwesi Matthew, Founder and CEO of ManuelTech GH.",
-    objectPosition: "object-[center_12%]",
-  },
-  {
-    name: "Enerst Smith",
-    role: "Junior Web Developer",
-    image: "/about/enerst-smith.jpg",
-    alt: "Enerst Smith, Junior Web Developer at ManuelTech GH.",
-    objectPosition: "object-[center_12%]",
-  },
-  {
-    name: "Brian Yeboah",
-    role: "Product Designer",
-    image: "/about/brian-yeboah.jpg",
-    alt: "Brian Yeboah, Product Designer at ManuelTech GH.",
-    objectPosition: "object-[center_18%]",
-  },
-];
-
-export function FounderProfile() {
+export async function FounderProfile() {
+  const team = await getTeamMembers();
   return (
     <section className="founder-section bg-[#eef2f7] py-16 md:py-24">
       <Container>

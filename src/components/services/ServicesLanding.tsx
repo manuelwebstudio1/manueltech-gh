@@ -3,9 +3,10 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { featuredServices } from "@/data/featured-services";
+import { getFeaturedServices } from "@/lib/content";
 
-export function ServicesLanding() {
+export async function ServicesLanding() {
+  const featuredServices = await getFeaturedServices();
   return (
     <div className="services-page bg-[#05080f] text-white">
       <section className="relative min-h-[92vh] overflow-hidden">

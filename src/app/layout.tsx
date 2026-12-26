@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
 import { contactConfig } from "@/config/contact";
 import { getCanonicalUrl, getSiteUrl, siteConfig } from "@/config/site";
 import "@fontsource-variable/inter/wght.css";
@@ -66,9 +64,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <Header />
-        <main id="main-content">{children}</main>
-        <Footer />
+        {children}
       </body>
     </html>
   );

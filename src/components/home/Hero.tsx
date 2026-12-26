@@ -6,13 +6,14 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { HeroSlider } from "@/components/home/HeroSlider";
 import { siteConfig } from "@/config/site";
+import type { HeroSlide } from "@/types";
 
-export function Hero() {
+export function Hero({ slides }: { slides: HeroSlide[] }) {
   const reduce = useReducedMotion();
 
   return (
     <section className="relative min-h-[88vh] overflow-hidden bg-[#07111F]">
-      <HeroSlider />
+      <HeroSlider slides={slides} />
 
       <Container className="relative z-10 flex min-h-[88vh] flex-col justify-center pt-28 pb-24 md:pt-32 md:pb-28">
         <div className="max-w-3xl">

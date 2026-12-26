@@ -2,9 +2,10 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ServiceCard } from "@/components/services/ServiceCard";
-import { serviceSummaries } from "@/data/services";
+import { getServiceSummaries } from "@/lib/content";
 
-export function ServicesPreview() {
+export async function ServicesPreview() {
+  const serviceSummaries = await getServiceSummaries();
   return (
     <section className="bg-white py-20 md:py-24">
       <Container>

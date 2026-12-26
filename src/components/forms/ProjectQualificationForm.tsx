@@ -302,8 +302,7 @@ export function ProjectQualificationForm() {
       ) : null}
       {success ? (
         <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800" role="status">
-          Your project inquiry was received. We will review the details and follow up
-          with an appropriate next step.
+          Your enquiry has been received. A confirmation email will be sent to you, and our team will review your requirements shortly.
         </p>
       ) : null}
 
