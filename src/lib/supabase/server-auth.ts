@@ -4,11 +4,12 @@ import { connection } from "next/server";
 import { redirect } from "next/navigation";
 
 export async function createAuthClient() {
+  await connection();
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!url || !anonKey) {
-    throw new Error("Supabase public environment variables are not configured.");
+    redirect("/admin/login");
   }
 
   const cookieStore = await cookies();
@@ -32,7 +33,6 @@ export async function createAuthClient() {
 }
 
 export async function requireAdmin() {
-  await connection();
   const supabase = await createAuthClient();
   const {
     data: { user },

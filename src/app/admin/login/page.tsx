@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import { LoginForm } from "@/app/admin/login/LoginForm";
 
+export const instant = false;
+
 export const metadata = {
   title: "Admin sign in | ManuelTech",
   robots: { index: false, follow: false },
