@@ -22,6 +22,14 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
+    images: [
+      {
+        url: "/brand/app-icon.png",
+        width: 192,
+        height: 192,
+        alt: siteConfig.name,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -41,6 +49,7 @@ function organizationJsonLd() {
     name: siteConfig.name,
     description: siteConfig.description,
     url: siteConfig.url || undefined,
+    logo: `${getSiteUrl()}/brand/app-icon.png`,
     email: contactConfig.email || undefined,
     telephone: contactConfig.phone || undefined,
   };
